@@ -1,0 +1,4 @@
+# generated logs are large (62 MB per 1M lines) - recreate them with gen_log.py and the seed
+data/
+__pycache__/
+*.pyc

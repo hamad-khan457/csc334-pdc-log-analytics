@@ -1,0 +1,3 @@
+# The analyser itself needs only the Python 3.10+ standard library.
+# matplotlib is used by plot.py for the charts.
+matplotlib>=3.7

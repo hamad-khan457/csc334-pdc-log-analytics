@@ -1,0 +1,319 @@
+{
+  "lines_total": 1000000,
+  "lines_valid": 990271,
+  "lines_malformed": 9729,
+  "malformed_percent": 0.973,
+  "distinct_pages": 293,
+  "distinct_clients": 5000,
+  "top_pages": [
+    {
+      "page": "/",
+      "requests": 180114
+    },
+    {
+      "page": "/index.html",
+      "requests": 86445
+    },
+    {
+      "page": "/portal/login",
+      "requests": 56369
+    },
+    {
+      "page": "/portal/dashboard",
+      "requests": 41597
+    },
+    {
+      "page": "/library/search",
+      "requests": 32943
+    },
+    {
+      "page": "/timetable",
+      "requests": 27319
+    },
+    {
+      "page": "/results",
+      "requests": 22927
+    },
+    {
+      "page": "/api/reports/export",
+      "requests": 20420
+    },
+    {
+      "page": "/admissions/apply",
+      "requests": 17973
+    },
+    {
+      "page": "/news",
+      "requests": 15890
+    }
+  ],
+  "error_rate_per_hour": [
+    {
+      "hour": "00",
+      "requests": 8469,
+      "errors": 791,
+      "error_rate_percent": 9.34
+    },
+    {
+      "hour": "01",
+      "requests": 4191,
+      "errors": 385,
+      "error_rate_percent": 9.186
+    },
+    {
+      "hour": "02",
+      "requests": 4048,
+      "errors": 965,
+      "error_rate_percent": 23.839
+    },
+    {
+      "hour": "03",
+      "requests": 4195,
+      "errors": 1009,
+      "error_rate_percent": 24.052
+    },
+    {
+      "hour": "04",
+      "requests": 4163,
+      "errors": 346,
+      "error_rate_percent": 8.311
+    },
+    {
+      "hour": "05",
+      "requests": 8357,
+      "errors": 730,
+      "error_rate_percent": 8.735
+    },
+    {
+      "hour": "06",
+      "requests": 16545,
+      "errors": 1491,
+      "error_rate_percent": 9.012
+    },
+    {
+      "hour": "07",
+      "requests": 33370,
+      "errors": 3004,
+      "error_rate_percent": 9.002
+    },
+    {
+      "hour": "08",
+      "requests": 58118,
+      "errors": 5225,
+      "error_rate_percent": 8.99
+    },
+    {
+      "hour": "09",
+      "requests": 82612,
+      "errors": 7412,
+      "error_rate_percent": 8.972
+    },
+    {
+      "hour": "10",
+      "requests": 91062,
+      "errors": 8334,
+      "error_rate_percent": 9.152
+    },
+    {
+      "hour": "11",
+      "requests": 91343,
+      "errors": 8333,
+      "error_rate_percent": 9.123
+    },
+    {
+      "hour": "12",
+      "requests": 74151,
+      "errors": 6715,
+      "error_rate_percent": 9.056
+    },
+    {
+      "hour": "13",
+      "requests": 83083,
+      "errors": 7448,
+      "error_rate_percent": 8.965
+    },
+    {
+      "hour": "14",
+      "requests": 87231,
+      "errors": 7684,
+      "error_rate_percent": 8.809
+    },
+    {
+      "hour": "15",
+      "requests": 78327,
+      "errors": 7158,
+      "error_rate_percent": 9.139
+    },
+    {
+      "hour": "16",
+      "requests": 62274,
+      "errors": 5543,
+      "error_rate_percent": 8.901
+    },
+    {
+      "hour": "17",
+      "requests": 45367,
+      "errors": 4079,
+      "error_rate_percent": 8.991
+    },
+    {
+      "hour": "18",
+      "requests": 37351,
+      "errors": 3403,
+      "error_rate_percent": 9.111
+    },
+    {
+      "hour": "19",
+      "requests": 33189,
+      "errors": 2923,
+      "error_rate_percent": 8.807
+    },
+    {
+      "hour": "20",
+      "requests": 29107,
+      "errors": 2589,
+      "error_rate_percent": 8.895
+    },
+    {
+      "hour": "21",
+      "requests": 24726,
+      "errors": 2228,
+      "error_rate_percent": 9.011
+    },
+    {
+      "hour": "22",
+      "requests": 16451,
+      "errors": 1536,
+      "error_rate_percent": 9.337
+    },
+    {
+      "hour": "23",
+      "requests": 12541,
+      "errors": 1163,
+      "error_rate_percent": 9.274
+    }
+  ],
+  "busiest_clients": [
+    {
+      "client": "10.0.100.94",
+      "requests": 70749,
+      "first_seen": "00:00:06",
+      "last_seen": "23:59:59"
+    },
+    {
+      "client": "10.27.35.243",
+      "requests": 37855,
+      "first_seen": "00:00:00",
+      "last_seen": "23:59:54"
+    },
+    {
+      "client": "10.21.160.170",
+      "requests": 26309,
+      "first_seen": "00:00:29",
+      "last_seen": "23:59:38"
+    },
+    {
+      "client": "10.7.153.130",
+      "requests": 20160,
+      "first_seen": "00:00:16",
+      "last_seen": "23:59:55"
+    },
+    {
+      "client": "10.19.209.84",
+      "requests": 16612,
+      "first_seen": "00:00:02",
+      "last_seen": "23:59:56"
+    },
+    {
+      "client": "10.25.151.142",
+      "requests": 13942,
+      "first_seen": "00:00:18",
+      "last_seen": "23:59:29"
+    },
+    {
+      "client": "10.8.98.108",
+      "requests": 12332,
+      "first_seen": "00:00:40",
+      "last_seen": "23:59:44"
+    },
+    {
+      "client": "10.24.89.158",
+      "requests": 10972,
+      "first_seen": "00:00:29",
+      "last_seen": "23:59:48"
+    },
+    {
+      "client": "10.36.154.104",
+      "requests": 9797,
+      "first_seen": "00:00:50",
+      "last_seen": "23:59:54"
+    },
+    {
+      "client": "10.35.0.78",
+      "requests": 8906,
+      "first_seen": "00:01:14",
+      "last_seen": "23:59:55"
+    }
+  ],
+  "slowest_endpoints": [
+    {
+      "page": "/api/reports/export",
+      "requests": 20420,
+      "avg_ms": 1060.68
+    },
+    {
+      "page": "/api/v1/grades/5",
+      "requests": 615,
+      "avg_ms": 450.13
+    },
+    {
+      "page": "/api/v1/grades/25",
+      "requests": 1640,
+      "avg_ms": 446.72
+    },
+    {
+      "page": "/api/v1/grades/8",
+      "requests": 1557,
+      "avg_ms": 435.76
+    },
+    {
+      "page": "/api/v1/grades/1",
+      "requests": 760,
+      "avg_ms": 434.63
+    },
+    {
+      "page": "/api/v1/grades/22",
+      "requests": 635,
+      "avg_ms": 433.32
+    },
+    {
+      "page": "/api/v1/grades/23",
+      "requests": 906,
+      "avg_ms": 430.57
+    },
+    {
+      "page": "/api/v1/grades/40",
+      "requests": 599,
+      "avg_ms": 425.74
+    },
+    {
+      "page": "/api/v1/grades/4",
+      "requests": 5334,
+      "avg_ms": 419.69
+    },
+    {
+      "page": "/api/v1/grades/14",
+      "requests": 1320,
+      "avg_ms": 408.75
+    }
+  ],
+  "status_codes": {
+    "200": 830309,
+    "301": 19940,
+    "304": 49528,
+    "403": 9962,
+    "404": 59603,
+    "500": 14827,
+    "503": 6102
+  }
+}

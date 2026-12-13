@@ -1,0 +1,5 @@
+# Keep LF line endings everywhere (run_all.sh must stay LF to run on Linux/WSL);
+# only the Windows batch file uses CRLF.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary

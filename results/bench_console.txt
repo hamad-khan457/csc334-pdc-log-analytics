@@ -1,0 +1,91 @@
+﻿=== bench.py 2026-12-13 23:18  repeats=5  (interleaved rounds, median reported) ===
+hardware: Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz  cores=4  logical=8  RAM=15.8 GB  Python 3.11.9  Windows-10-10.0.26300-SP0
+
+[workers] speed-up and efficiency vs number of worker processes (1M lines)
+  serial          median 5.553s (min 4.074, max 7.942)
+  p=1  median 5.526s  S=1.00  E=1.00  KF=0.000  (parse/worker 4.96s, setup 0.03s, transfer 0.02s, merge 0.01s, other 0.27s)
+  p=2  median 3.485s  S=1.59  E=0.80  KF=0.255  (parse/worker 2.98s, setup 0.04s, transfer 0.03s, merge 0.02s, other 0.28s)
+  p=3  median 3.114s  S=1.78  E=0.59  KF=0.341  (parse/worker 2.48s, setup 0.05s, transfer 0.05s, merge 0.03s, other 0.39s)
+  p=4  median 2.765s  S=2.01  E=0.50  KF=0.331  (parse/worker 2.12s, setup 0.08s, transfer 0.06s, merge 0.04s, other 0.37s)
+  p=5  median 2.802s  S=1.98  E=0.40  KF=0.381  (parse/worker 1.93s, setup 0.10s, transfer 0.09s, merge 0.07s, other 0.48s)
+  p=6  median 2.449s  S=2.27  E=0.38  KF=0.329  (parse/worker 1.70s, setup 0.11s, transfer 0.08s, merge 0.06s, other 0.44s)
+  p=8  median 2.514s  S=2.21  E=0.28  KF=0.375  (parse/worker 1.57s, setup 0.16s, transfer 0.10s, merge 0.08s, other 0.55s)
+  p=12 median 2.776s  S=2.00  E=0.17  KF=0.454  (parse/worker 1.33s, setup 0.26s, transfer 0.13s, merge 0.13s, other 0.89s)
+  p=16 median 3.274s  S=1.70  E=0.11  KF=0.562  (parse/worker 1.13s, setup 0.33s, transfer 0.16s, merge 0.15s, other 1.53s)
+  -> results/workers.csv
+  -> results/breakdown.csv
+
+[chunks] chunk size x number of workers (1M lines, Pool.map)
+  serial          median 4.492s (min 4.009, max 4.750)
+  p=2 chunk=0.1 MB  tasks=620  median 3.989s  S=1.13  imbalance 1.00  transfer+merge 0.63s
+  p=2 chunk=0.5 MB  tasks=124  median 3.257s  S=1.38  imbalance 1.00  transfer+merge 0.33s
+  p=2 chunk=2 MB    tasks=31   median 3.099s  S=1.45  imbalance 1.02  transfer+merge 0.16s
+  p=2 chunk=8 MB    tasks=8    median 3.078s  S=1.46  imbalance 1.03  transfer+merge 0.05s
+  p=2 chunk=31 MB   tasks=2    median 2.971s  S=1.51  imbalance 1.00  transfer+merge 0.01s
+  p=2 chunk=auto    tasks=8    median 2.891s  S=1.55  imbalance 1.00  transfer+merge 0.05s
+  p=4 chunk=0.1 MB  tasks=620  median 2.939s  S=1.53  imbalance 1.00  transfer+merge 0.63s
+  p=4 chunk=0.5 MB  tasks=124  median 2.562s  S=1.75  imbalance 1.01  transfer+merge 0.34s
+  p=4 chunk=2 MB    tasks=31   median 2.464s  S=1.82  imbalance 1.03  transfer+merge 0.15s
+  p=4 chunk=8 MB    tasks=8    median 2.418s  S=1.86  imbalance 1.04  transfer+merge 0.05s
+  p=4 chunk=31 MB   tasks=2    median 3.371s  S=1.33  imbalance 2.02  transfer+merge 0.01s
+  p=4 chunk=auto    tasks=16   median 2.335s  S=1.92  imbalance 1.02  transfer+merge 0.09s
+  p=8 chunk=0.1 MB  tasks=620  median 2.954s  S=1.52  imbalance 1.04  transfer+merge 0.68s
+  p=8 chunk=0.5 MB  tasks=124  median 2.480s  S=1.81  imbalance 1.03  transfer+merge 0.37s
+  p=8 chunk=2 MB    tasks=31   median 2.407s  S=1.87  imbalance 1.06  transfer+merge 0.16s
+  p=8 chunk=8 MB    tasks=8    median 2.304s  S=1.95  imbalance 1.09  transfer+merge 0.06s
+  p=8 chunk=31 MB   tasks=2    median 3.643s  S=1.23  imbalance 4.04  transfer+merge 0.01s
+  p=8 chunk=auto    tasks=32   median 2.422s  S=1.85  imbalance 1.05  transfer+merge 0.15s
+  -> results/chunks.csv
+
+[modes] Pool.map vs imap_unordered vs map_async (1M lines)
+  serial          median 4.487s (min 3.790, max 6.367)
+  p=4 map             median 2.729s  S=1.64
+  p=4 imap_unordered  median 2.263s  S=1.98
+  p=4 map_async       median 2.659s  S=1.69
+  p=8 map             median 2.562s  S=1.75
+  p=8 imap_unordered  median 2.839s  S=1.58
+  p=8 map_async       median 3.254s  S=1.38
+  -> results/modes.csv
+
+[threads] threads vs processes on the same job (1M lines)
+  serial          median 3.901s (min 3.793, max 5.193)
+  p=1  threads 3.570s (S=1.09)   processes 4.053s (S=0.96)
+  p=2  threads 3.501s (S=1.11)   processes 2.538s (S=1.54)
+  p=4  threads 3.714s (S=1.05)   processes 2.133s (S=1.83)
+  p=8  threads 3.933s (S=0.99)   processes 2.393s (S=1.63)
+  -> results/threads.csv
+
+[split] byte ranges (worker reads) vs raw lines (parent reads and sends) (1M lines)
+  serial          median 4.630s (min 3.747, max 9.154)
+  p=2 split=bytes median 2.684s  S=1.72  parent read+split 0.00s  other 0.24s
+  p=2 split=lines median 3.357s  S=1.38  parent read+split 0.26s  other 0.25s
+  p=4 split=bytes median 2.525s  S=1.83  parent read+split 0.00s  other 0.36s
+  p=4 split=lines median 2.753s  S=1.68  parent read+split 0.37s  other 0.25s
+  p=8 split=bytes median 2.832s  S=1.63  parent read+split 0.00s  other 0.53s
+  p=8 split=lines median 3.412s  S=1.36  parent read+split 0.61s  other 0.44s
+  -> results/split.csv
+
+[sizes] speed-up against problem size
+  250K  serial median 0.936s
+  250K  p=2  median 0.854s  S=1.10  E=0.55
+  250K  p=4  median 0.822s  S=1.14  E=0.28
+  250K  p=8  median 1.005s  S=0.93  E=0.12
+  500K  serial median 2.619s
+  500K  p=2  median 1.978s  S=1.32  E=0.66
+  500K  p=4  median 1.843s  S=1.42  E=0.36
+  500K  p=8  median 1.912s  S=1.37  E=0.17
+  1M    serial median 4.330s
+  1M    p=2  median 3.515s  S=1.23  E=0.62
+  1M    p=4  median 2.777s  S=1.56  E=0.39
+  1M    p=8  median 2.693s  S=1.61  E=0.20
+  2M    serial median 10.776s
+  2M    p=2  median 6.347s  S=1.70  E=0.85
+  2M    p=4  median 4.749s  S=2.27  E=0.57
+  2M    p=8  median 4.800s  S=2.25  E=0.28
+  -> results/sizes.csv
+
+[disk] is the disk the bottleneck?  raw read speed vs parse speed (1M lines, warm cache)
+  read 0.032s = 1,914 MB/s   parse 3.881s = 16.0 MB/s   -> parsing is 120x slower than reading: the CPU, not the disk, is the bottleneck
+  -> results/disk.csv
+
+all experiments finished in 18.9 min
