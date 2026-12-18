@@ -1,0 +1,17 @@
+VERIFY: parallel report must equal the serial report exactly
+----------------------------------------------------------------------------------------------------
+Awkward inputs (every worker count x chunk size, chunks down to 1 byte):
+  PASS  empty_file                              0 B        0 lines      0 malformed   22 parallel runs identical
+  PASS  one_line                               48 B        1 lines      0 malformed   22 parallel runs identical
+  PASS  one_line_no_newline                    47 B        1 lines      0 malformed   22 parallel runs identical
+  PASS  only_a_newline                          1 B        1 lines      1 malformed   22 parallel runs identical
+  PASS  three_lines_8_workers                 144 B        3 lines      0 malformed   22 parallel runs identical
+  PASS  all_malformed                       1,155 B       50 lines     50 malformed   22 parallel runs identical
+  PASS  boundary_on_line_start             10,000 B      200 lines      0 malformed   38 parallel runs identical
+  PASS  one_line_longer_than_chunks     1,302,323 B       47 lines      1 malformed   18 parallel runs identical
+  PASS  blank_and_whitespace_lines         12,079 B      300 lines     75 malformed   22 parallel runs identical
+  PASS  crlf_line_endings                  31,302 B      500 lines      4 malformed   18 parallel runs identical
+  PASS  no_final_newline                   31,186 B      503 lines      7 malformed   18 parallel runs identical
+  PASS  prime_line_count                  615,152 B   10,007 lines    488 malformed   14 parallel runs identical
+----------------------------------------------------------------------------------------------------
+RESULT: ALL CHECKS PASSED  (94.9s)

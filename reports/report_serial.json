@@ -1,8 +1,8 @@
 {
-  "lines_total": 1000000,
-  "lines_valid": 990271,
-  "lines_malformed": 9729,
-  "malformed_percent": 0.973,
+  "lines_total": 1000129,
+  "lines_valid": 990270,
+  "lines_malformed": 9859,
+  "malformed_percent": 0.986,
   "distinct_pages": 293,
   "distinct_clients": 5000,
   "top_pages": [
@@ -28,7 +28,7 @@
     },
     {
       "page": "/timetable",
-      "requests": 27319
+      "requests": 27318
     },
     {
       "page": "/results",
@@ -50,9 +50,9 @@
   "error_rate_per_hour": [
     {
       "hour": "00",
-      "requests": 8469,
+      "requests": 8468,
       "errors": 791,
-      "error_rate_percent": 9.34
+      "error_rate_percent": 9.341
     },
     {
       "hour": "01",
@@ -308,7 +308,7 @@
     }
   ],
   "status_codes": {
-    "200": 830309,
+    "200": 830308,
     "301": 19940,
     "304": 49528,
     "403": 9962,

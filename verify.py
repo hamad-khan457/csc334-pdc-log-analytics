@@ -243,7 +243,9 @@ def main():
 
     log("-" * 100)
     log(f"RESULT: {'ALL CHECKS PASSED' if all_ok else 'SOME CHECKS FAILED'}  ({time.perf_counter() - t0:.1f}s)")
-    with open(os.path.join(HERE, "results", "verify_output.txt"), "w", encoding="utf-8") as f:
+    # the quick run (--skip-main) gets its own file, so it never overwrites the full proof
+    name = "verify_output_quick.txt" if args.skip_main else "verify_output.txt"
+    with open(os.path.join(HERE, "results", name), "w", encoding="utf-8") as f:
         f.write("\n".join(out_lines) + "\n")
     sys.exit(0 if all_ok else 1)
 

@@ -4,9 +4,6 @@ CSC-334 Parallel and Distributed Computing (Lab), BCS-8B, Project 3.
 
 The project analyses a web-server access log of a million or more lines. It produces a morning report: the most requested pages, the error rate per hour, the busiest clients and the slowest endpoints. It has a serial baseline and a parallel version built with `multiprocessing`. A verification script proves the parallel report is **byte-for-byte identical** to the serial one.
 
-- How every part works, with diagrams: [GUIDE.md](GUIDE.md)
-- The one-page design note: [DESIGN.md](DESIGN.md)
-
 ## Requirements
 
 - Python 3.10 or later. The analyser uses only the standard library.
@@ -60,7 +57,6 @@ python verify.py   [--skip-main] [--self-test]
 | `verify.py` | Exact-equality checks on the main log and 12 awkward inputs, plus a self-test | A |
 | `bench.py` | All experiments: 5 repeats each, median, S and E | B |
 | `plot.py` | Charts | A |
-| `DESIGN.md`, `GUIDE.md`, `CONTRIBUTIONS.md` | Design note, study guide, contribution log | A + B |
 
 ## Reproducing the data
 
@@ -71,3 +67,10 @@ The benchmark also uses 250K, 500K and 2M-line logs (seed 42), which `bench.py` 
 ## Hardware used for the results
 
 Intel Core i5-10310U (4 cores / 8 threads, 1.7 GHz base), 15.8 GB RAM, Windows 11, Python 3.11.9, on AC power. All runs used the same machine, with the disk cache warm. See `results/hardware.json`.
+
+## Quick commands
+
+```
+.\run_all.bat
+python parallel.py data/access_1M.log --workers 4 --chunk-mb 2
+```
